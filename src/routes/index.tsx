@@ -6,9 +6,9 @@ import {
   ChevronRight,
   Heart,
   Music2,
+  RotateCcw,
   Sparkles,
   Volume2,
-  VolumeX,
   X,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -301,7 +301,7 @@ function BirthdayStory() {
           >
             <motion.div
               className="hero-photo-wrap"
-              animate={reduceMotion ? undefined : { y: [0, -8, 0], rotate: [0, 0.7, 0] }}
+              animate={reduceMotion ? { y: 0, rotate: 0 } : { y: [0, -8, 0], rotate: [0, 0.7, 0] }}
               transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
             >
               <img
@@ -436,7 +436,7 @@ function BirthdayStory() {
             <div className="wish-heart-wrap">
               <span className="wish-heart-halo" aria-hidden="true" />
               <motion.div
-                animate={reduceMotion ? undefined : { scale: [1, 1.06, 1] }}
+                animate={reduceMotion ? { scale: 1 } : { scale: [1, 1.06, 1] }}
                 transition={{ duration: 2.3, repeat: Infinity, ease: "easeInOut" }}
               >
                 <Button
@@ -518,14 +518,14 @@ function BirthdayStory() {
           <p className="final-birthday">Happy Birthday Once Again, Suchi! <Heart fill="currentColor" aria-label="with love" /></p>
           <motion.div
             className="final-heart"
-            animate={reduceMotion ? undefined : { scale: [1, 1.09, 1], rotate: [0, -3, 3, 0] }}
+            animate={reduceMotion ? { scale: 1, rotate: 0 } : { scale: [1, 1.09, 1], rotate: [0, -3, 3, 0] }}
             transition={{ duration: 2.7, repeat: Infinity, ease: "easeInOut" }}
             aria-hidden="true"
           >
             <Heart fill="currentColor" />
           </motion.div>
           <Button type="button" variant="outline" size="lg" className="replay-button" onClick={replayStory}>
-            Replay Our Little Love Story <VolumeX aria-hidden="true" />
+            Replay Our Little Love Story <RotateCcw aria-hidden="true" />
           </Button>
         </section>
 
