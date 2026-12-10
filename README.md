@@ -1,16 +1,6 @@
-# Pixel Perfect Match
+# Birthday Surprise for Suchi
 
-Implement exactly the screenshot and nothing else
-
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/c2c17cd5-28eb-4fb6-acf1-7d8f34459a73).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+A single-page interactive birthday story.
 
 ## Development
 
