@@ -1,5 +1,5 @@
 [build]
-  command = "npm ci --legacy-peer-deps && STATIC_SITE=true npm run build && cp .output/public/_shell.html .output/public/index.html && rm -f .output/public/_shell.html .output/public/_headers"
+  command = "npm ci --legacy-peer-deps && npm run build && node scripts/generate-index-html.mjs"
   publish = ".output/public"
 
 [build.environment]
