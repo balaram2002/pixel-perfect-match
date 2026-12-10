@@ -6,16 +6,14 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -35,26 +33,14 @@ jobs:
         env:
           GITHUB_PAGES: "true"
 
-      - name: Prepare Pages artifact
+      - name: Prepare Pages output
         run: |
-          cd .output/public
-          cp _shell.html index.html
-          cp index.html 404.html
-          rm -f _shell.html _headers
-          touch .nojekyll
+          node scripts/generate-index-html.mjs
+          cp .output/public/index.html .output/public/404.html
+          touch .output/public/.nojekyll
 
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+      - name: Publish to gh-pages branch
+        uses: peaceiris/actions-gh-pages@v4
         with:
-          path: .output/public
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: .output/public
