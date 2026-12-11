@@ -983,15 +983,15 @@ a {
   .brand-copy { font-size: 1.06rem; }
   .story-nav { display: none; }
   .music-control { min-width: 0; padding-inline: .8rem; font-size: .78rem; }
-  .story-hero { display: flex; width: 100%; min-height: auto; flex-direction: column; align-items: center; gap: 1.5rem; padding: 2rem 1.25rem 4.25rem; text-align: center; }
+  .story-hero { display: flex; width: 100%; min-height: auto; flex-direction: column; align-items: center; gap: .95rem; padding: 1.15rem 1.25rem 3.5rem; text-align: center; }
   .hero-copy { order: 0; display: flex; flex-direction: column; align-items: center; width: 100%; text-align: center; }
-  .hero-visual { order: 1; width: min(86%, 20rem); align-self: center; margin-top: .25rem; }
+  .hero-visual { order: 1; width: min(80%, 18.5rem); align-self: center; margin-top: -.25rem; }
   .hero-heart-stage { width: 100%; margin-left: 0; }
-  .hero-image-caption { margin-top: .35rem; gap: .45rem; font-size: 1.22rem; }
-  .hero-kicker { text-align: center; margin-bottom: .75rem; }
-  .hero-heading { width: 100%; font-size: clamp(2.85rem, 11.5vw, 4.4rem); text-align: center; }
-  .hero-subtitle { max-width: 22rem; margin: 1rem auto 0; font-size: 1.18rem; text-align: center; }
-  .hero-signoff { justify-content: center; margin-top: 1.4rem; font-size: 1.3rem; }
+  .hero-image-caption { margin-top: -.35rem; gap: .45rem; font-size: 1.18rem; }
+  .hero-kicker { text-align: center; margin-bottom: .5rem; }
+  .hero-heading { width: 100%; font-size: clamp(2.65rem, 11vw, 4.1rem); text-align: center; }
+  .hero-subtitle { max-width: 22rem; margin: .7rem auto 0; font-size: 1.12rem; text-align: center; }
+  .hero-signoff { justify-content: center; margin-top: .85rem; font-size: 1.2rem; }
   .scroll-cue { bottom: 1rem; left: 50%; transform: translateX(-50%); white-space: nowrap; }
   .story-section { padding: 4.25rem 1.15rem; }
   .section-heading-block { margin-bottom: 2rem; }
