@@ -639,17 +639,36 @@ function BirthdayStory() {
             transition={{ duration: reduceMotion ? 0 : 0.9, delay: 0.2 }}
           >
             <motion.div
-              className="hero-photo-wrap"
+              className="hero-heart-stage"
               animate={reduceMotion ? { y: 0, rotate: 0 } : { y: [0, -8, 0], rotate: [0, 0.7, 0] }}
               transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
             >
-              <img
-                className="hero-photo"
-                src={suchi5}
-                alt="Suchi smiling in bright pink on a sunlit afternoon"
-                fetchPriority="high"
-              />
-              <div className="hero-photo-wash" aria-hidden="true" />
+              <svg className="sr-only" width="0" height="0" aria-hidden="true">
+                <defs>
+                  <clipPath id="hero-heart-clip" clipPathUnits="objectBoundingBox">
+                    <path d="M0.5,0.94 C0.46,0.9 0.04,0.64 0.04,0.33 C0.04,0.14 0.2,0.04 0.36,0.08 C0.43,0.1 0.48,0.16 0.5,0.22 C0.52,0.16 0.57,0.1 0.64,0.08 C0.8,0.04 0.96,0.14 0.96,0.33 C0.96,0.64 0.54,0.9 0.5,0.94 Z" />
+                  </clipPath>
+                </defs>
+              </svg>
+              <div className="hero-heart-frame">
+                <div className="hero-photo-wrap">
+                  <img
+                    className="hero-photo"
+                    src={suchi5}
+                    alt="Suchi smiling in bright pink on a sunlit afternoon"
+                    fetchPriority="high"
+                  />
+                  <div className="hero-photo-wash" aria-hidden="true" />
+                </div>
+                <svg
+                  className="hero-heart-outline"
+                  viewBox="0 0 100 100"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <path d="M50,94 C46,90 4,64 4,33 C4,14 20,4 36,8 C43,10 48,16 50,22 C52,16 57,10 64,8 C80,4 96,14 96,33 C96,64 54,90 50,94 Z" />
+                </svg>
+              </div>
               <div className="hero-image-caption">
                 <span>for your brightest year yet</span>
                 <Heart fill="currentColor" aria-hidden="true" />

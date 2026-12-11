@@ -391,24 +391,46 @@ a {
 .hero-signoff span { width: 2.3rem; height: 1px; background: color-mix(in oklab, var(--lavender) 60%, transparent); }
 
 .hero-visual { position: relative; width: min(100%, 31rem); justify-self: end; }
+.hero-heart-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(100%, 30rem);
+  margin-left: auto;
+}
+.hero-heart-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 0.96;
+  filter: drop-shadow(0 20px 44px color-mix(in oklab, var(--rose) 28%, transparent));
+}
 .hero-photo-wrap {
   position: relative;
-  width: min(100%, 29rem);
-  aspect-ratio: 4 / 4.65;
-  margin-left: auto;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
-  border: 1px solid color-mix(in oklab, var(--rose) 34%, transparent);
-  border-radius: 46% 46% 1.1rem 1.1rem;
-  box-shadow: 0 28px 90px color-mix(in oklab, var(--night) 70%, transparent), var(--shadow-rose);
+  clip-path: url(#hero-heart-clip);
+  background: var(--plum);
+}
+.hero-heart-outline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  fill: none;
+  stroke: color-mix(in oklab, var(--rose) 62%, #ffffff);
+  stroke-width: 1.4;
 }
 
-.hero-photo { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
-.hero-photo-wash { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, color-mix(in oklab, var(--foreground) 58%, transparent)); }
+.hero-photo { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+.hero-photo-wash { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 68%, color-mix(in oklab, var(--rose-deep) 24%, transparent)); }
 .candle-shimmers { position: absolute; top: 26%; left: 42%; display: flex; align-items: center; gap: clamp(.8rem, 2vw, 1.25rem); }
 .candle-shimmers i { width: .5rem; height: 1.3rem; border-radius: 50% 50% 40% 40%; background: color-mix(in oklab, var(--gold) 46%, transparent); filter: blur(.38rem); animation: candle-glimmer 1.8s ease-in-out infinite alternate; }
 .candle-shimmers i:nth-child(2) { animation-delay: .4s; }
 .candle-shimmers i:nth-child(3) { animation-delay: .8s; }
-.hero-image-caption { position: absolute; right: 1.2rem; bottom: 1.2rem; left: 1.2rem; display: flex; align-items: center; justify-content: space-between; color: #fffaf7; font-family: var(--font-hand); font-size: 1.5rem; }
+.hero-image-caption { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; margin-top: .45rem; color: var(--rose-deep); font-family: var(--font-hand); font-size: 1.45rem; }
 .hero-image-caption svg { width: 1rem; height: 1rem; color: var(--rose); }
 .hero-orbit { position: absolute; z-index: -1; border: 1px solid color-mix(in oklab, var(--lavender) 14%, transparent); border-radius: 50%; transform: rotate(-16deg); }
 .hero-orbit-one { inset: -2rem -1.5rem 1.5rem 2rem; }
@@ -940,9 +962,9 @@ a {
   .music-control { min-width: 0; padding-inline: .8rem; font-size: .78rem; }
   .story-hero { display: flex; width: 100%; min-height: auto; flex-direction: column; align-items: center; gap: 1.5rem; padding: 2rem 1.25rem 4.25rem; text-align: center; }
   .hero-copy { order: 1; display: flex; flex-direction: column; align-items: center; width: 100%; text-align: center; }
-  .hero-visual { order: 0; width: min(76%, 19.5rem); align-self: center; margin-bottom: .15rem; }
-  .hero-photo-wrap { width: 100%; aspect-ratio: 4 / 4.5; }
-  .hero-image-caption { right: .85rem; bottom: .75rem; left: .85rem; gap: .45rem; font-size: 1.12rem; }
+  .hero-visual { order: 0; width: min(86%, 20rem); align-self: center; margin-bottom: .15rem; }
+  .hero-heart-stage { width: 100%; margin-left: 0; }
+  .hero-image-caption { margin-top: .35rem; gap: .45rem; font-size: 1.22rem; }
   .hero-kicker { text-align: center; margin-bottom: .75rem; }
   .hero-heading { width: 100%; font-size: clamp(2.85rem, 11.5vw, 4.4rem); text-align: center; }
   .hero-subtitle { max-width: 22rem; margin: 1rem auto 0; font-size: 1.18rem; text-align: center; }
